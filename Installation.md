@@ -40,10 +40,8 @@ First of all: I decided to not integrate external projects in my repository. Thi
     svn checkout http://django-filebrowser.googlecode.com/svn/trunk/filebrowser/ filebrowser
     sudo mkdir /var/www/koalixcrm
     sudo chown yourOSUser: /var/www/koalixcrm
-    cd /var/
-    chown -R www-data: www
     cd /var/www/
-    git git://www.koalix.org/koalixcrm.git
+    git git://github.com/scaphilo/koalixcrm.git
     cd /var/www/koalixcrm
     cp -r ~/Downloads/grappelli .
     cp -r ~/Downloads/grappelli/media ./media/admin
@@ -55,7 +53,9 @@ First of all: I decided to not integrate external projects in my repository. Thi
     python manage.py schemamigration crm --initial
     python manage.py schemamigration accounting --initial
     python manage.py schemamigration djangoUserExtention --initial
-make a new file in /etc/apache2/site-available/koalixcrm with the following content:
+    cd /var/
+    sudo chown -R www-data: www
+make a new file (as root) in /etc/apache2/site-available/koalixcrm with the following content:
     <VirtualHost *:80> 
        ServerAdmin youradminemail@yourhoster.com
        CustomLog /var/log/apache2/koalixcrm_access.log combined
@@ -66,9 +66,9 @@ make a new file in /etc/apache2/site-available/koalixcrm with the following cont
        PythonDebug On
     </VirtualHost>
     cd /etc/apache2/site-enabled/
-    rm default (you will need the default if you want to run phppgadmin but to test the software you don't need it)
-    ln -s ../site-available/koalixcrm .
-    /etc/init.d/apache restart (to load your new configuration)
+    sudo rm default (you will need the default if you want to run phppgadmin but to test the software you don't need it)
+    sudo ln -s ../site-available/koalixcrm .
+    sudo /etc/init.d/apache restart (to load your new configuration)
 
 What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
 To be able to do pdf exports you have to do something more. I advice you to do it the following way. To start, use my defaulttemplates in the /var/www/koalicrm/templatefiles.
