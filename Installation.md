@@ -23,9 +23,9 @@ Git is a free & open source, distributed version control system designed to hand
 ## step by step installation
 First of all: I decided to not integrate external projects in my repository. This makes it to large and i think everyone should descide on its own wether to use grappelli, south, filebrowser, admin-tools or not. This installation description describes how to install all of them.
 ## ubuntu 10.10
-    aptitude install fop python-django apache2-mod-python subversion postgresql python-psycopg2
+    aptitude install git fop python-django apache2-mod-python subversion postgresql python-psycopg2 mercurial
     /etc/postgresql/8.4/main/pg_hba.conf
-    uncomment the following line
+    uncomment the following line ## normaly this schould already be uncommented
     local all all ident
     sudo su postgres
     psql
@@ -39,9 +39,9 @@ First of all: I decided to not integrate external projects in my repository. Thi
     hg clone https://bitbucket.org/izi/django-admin-tools
     svn checkout http://django-filebrowser.googlecode.com/svn/trunk/filebrowser/ filebrowser
     sudo mkdir /var/www/koalixcrm
-    sudo chown yourOSUser: /var/www/koalixcrm
     cd /var/www/
-    git git://github.com/scaphilo/koalixcrm.git
+    git clone git://github.com/scaphilo/koalixcrm.git
+    sudo chown -R yourOSUser: /var/www/koalixcrm
     cd /var/www/koalixcrm
     cp -r ~/Downloads/grappelli .
     cp -r ~/Downloads/grappelli/media ./media/admin
