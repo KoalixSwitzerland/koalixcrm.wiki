@@ -55,7 +55,9 @@ First of all: I decided to not integrate external projects in my repository. Thi
     python manage.py schemamigration djangoUserExtention --initial
     cd /var/
     sudo chown -R www-data: www
+
 make a new file (as root) in /etc/apache2/site-available/koalixcrm with the following content:
+
     <VirtualHost *:80> 
        ServerAdmin youradminemail@yourhoster.com
        CustomLog /var/log/apache2/koalixcrm_access.log combined
@@ -73,7 +75,9 @@ make a new file (as root) in /etc/apache2/site-available/koalixcrm with the foll
 What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
 To be able to do pdf exports you have to do something more. I advice you to do it the following way. To start, use my defaulttemplates in the /var/www/koalicrm/templatefiles.
 Whenever my installation does not work for you there is a logfile for more information under /tmp/koalixcrm_pdfgeneration_log.txt
+
     cd /var/www/koalicrm/media/uploads/
     ln -s ../../templatefiles .
+
 visit http://localhost/admin/djangoUserExtention/ and start adding the files manually or automatically:
 
