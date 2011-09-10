@@ -10,8 +10,6 @@ django is an open source web application framework, written in Python, which fol
 [http://groups.google.com/group/django-grappelli]
 ### django-filebrowser
 http://code.google.com/p/django-filebrowser/
-### django-admin-tools
-https://bitbucket.org/izi/django-admin-tools/wiki/Home
 ### django-south
 [http://south.aeracode.org/]
 ### apache fop
@@ -23,7 +21,7 @@ Git is a free & open source, distributed version control system designed to hand
 ## step by step installation
 First of all: I decided to not integrate external projects in my repository. This makes it to large and i think everyone should descide on its own wether to use grappelli, south, filebrowser, admin-tools or not. This installation description describes how to install all of them.
 ## ubuntu 10.10
-    aptitude install git fop python-django apache2-mod-python subversion postgresql python-psycopg2 mercurial
+    aptitude install git fop python-django-south python-django apache2-mod-python subversion postgresql python-psycopg2 mercurial
     /etc/postgresql/8.4/main/pg_hba.conf
     uncomment the following line ## normaly this schould already be uncommented
     local all all ident
@@ -36,7 +34,6 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd ~/Downloads
     hg clone http://bitbucket.org/andrewgodwin/south/
     svn checkout http://django-grappelli.googlecode.com/svn/tags/releases/2.2/grappelli/ grappelli
-    hg clone https://bitbucket.org/izi/django-admin-tools
     svn checkout http://django-filebrowser.googlecode.com/svn/trunk/filebrowser/ filebrowser
     sudo mkdir /var/www/koalixcrm
     cd /var/www/
@@ -45,9 +42,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd /var/www/koalixcrm
     cp -r ~/Downloads/grappelli .
     cp -r ~/Downloads/grappelli/media ./media/admin
-    cp -r ~/Downloads/django-admin-tools/admin_tools .
     cp -r ~/Downloads/filebrowser .
-    cp -r ~/Downloads/south/south .
     nano settings.py (you have to adjust your databaseuser and databasepassword)
     python manage.py syncdb (This is where you set your admin password in the koalixcrm)
     python manage.py schemamigration crm --initial
