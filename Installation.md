@@ -41,8 +41,8 @@ First of all: I decided to not integrate external projects in my repository. Thi
     sudo chown -R yourOSUser: /var/www/koalixcrm
     cd /var/www/koalixcrm
     cp -r ~/Downloads/grappelli .
-    cp -r ~/Downloads/grappelli/media ./media/admin
     cp -r ~/Downloads/filebrowser .
+    python manage.py collectstatic
     nano settings.py (you have to adjust your databaseuser and databasepassword)
     python manage.py syncdb (This is where you set your admin password in the koalixcrm)
     python manage.py schemamigration crm --initial
