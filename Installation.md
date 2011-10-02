@@ -34,14 +34,14 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd ~/Downloads
     hg clone http://bitbucket.org/andrewgodwin/south/
     git clone https://github.com/sehmaschine/django-grappelli.git
-    svn checkout http://django-filebrowser.googlecode.com/svn/trunk/filebrowser/ filebrowser
+    git clone https://github.com/sehmaschine/django-filebrowser.git
     sudo mkdir /var/www/koalixcrm
     cd /var/www/
     git clone git://github.com/scaphilo/koalixcrm.git
     sudo chown -R yourOSUser: /var/www/koalixcrm
     cd /var/www/koalixcrm
     cp -r ~/Downloads/django-grappelli/grappelli .
-    cp -r ~/Downloads/filebrowser .
+    cp -r ~/Downloads/django-filebrowser/filebrowser .
     python manage.py collectstatic
     nano settings.py (you have to adjust your databaseuser and databasepassword)
     python manage.py syncdb (This is where you set your admin password in the koalixcrm)
@@ -68,11 +68,8 @@ make a new file (as root) in /etc/apache2/site-available/koalixcrm with the foll
     sudo /etc/init.d/apache restart (to load your new configuration)
 
 What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
-To be able to do pdf exports you have to do something more. I advice you to do it the following way. To start, use my defaulttemplates in the /var/www/koalicrm/templatefiles.
-Whenever my installation does not work for you there is a logfile for more information under /tmp/koalixcrm_pdfgeneration_log.txt
+To be able to do pdf exports you have to do something more. I advice you to do this with my default templatefiles by executing the installation script.
 
-    cd /var/www/koalicrm/media/uploads/
-    ln -s ../../templatefiles .
-
-visit http://localhost/admin/djangoUserExtention/ and start adding the files manually or automatically:
+    cd /var/www/koalixcrm
+    /manage.py koalixcrm_istall_defaulttemplates
 
