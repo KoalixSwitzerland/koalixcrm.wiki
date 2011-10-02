@@ -5,19 +5,19 @@ Visit my website: http://www.koalix.com to get more information about my service
 ## Requirements
 ### django
 django is an open source web application framework, written in Python, which follows the model-view-controller architectural pattern. It was originally developed to manage several news-oriented sites for The World Company of Lawrence, Kansas, and was released publicly under a BSD license in July 2005; the framework was named after gypsy jazz guitarist Django Reinhardt. In June 2008 it was announced that a newly formed Django Software Foundation will take care of Django in the future.
-[http://www.djangoproject.com/]
+http://www.djangoproject.com/
 ### django-grappelli
-[http://groups.google.com/group/django-grappelli]
+https://github.com/sehmaschine/django-grappelli
 ### django-filebrowser
-http://code.google.com/p/django-filebrowser/
+https://github.com/sehmaschine/django-filebrowser
 ### django-south
-[http://south.aeracode.org/]
+http://south.aeracode.org/
 ### apache fop
 Formatting Objects Processor (FOP) is a Java application that converts XSL Formatting Objects (XSL-FO) files to PDF or other printable formats. FOP was originally developed by James Tauber who donated it to the Apache Software Foundation in 1999. It is part of the Apache XML Graphics project.
-[http://xmlgraphics.apache.org/fop/]
+http://xmlgraphics.apache.org/fop/
 ### git
 Git is a free & open source, distributed version control system designed to handle everything from small to very large projects with speed and efficiency. Every Git clone is a full-fledged repository with complete history and full revision tracking capabilities, not dependent on network access or a central server. Branching and merging are fast and easy to do.
-[http://git-scm.com/]
+http://git-scm.com/
 ## step by step installation
 First of all: I decided to not integrate external projects in my repository. This makes it to large and i think everyone should descide on its own wether to use grappelli, south, filebrowser, admin-tools or not. This installation description describes how to install all of them.
 ## ubuntu 10.10
@@ -72,4 +72,6 @@ To be able to do pdf exports you have to do something more. I advice you to do t
 
     cd /var/www/koalixcrm
     /manage.py koalixcrm_istall_defaulttemplates
+    sudo mkdir media/pdf
+    sudo chown www-data: media/pdf
 
