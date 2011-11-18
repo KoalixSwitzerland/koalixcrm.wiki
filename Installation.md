@@ -43,6 +43,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cp -r ~/Downloads/django-grappelli/grappelli .
     cp -r ~/Downloads/django-filebrowser/filebrowser .
     python manage.py collectstatic
+    cp settings.default.py settings.py
     nano settings.py (you have to adjust your databaseuser and databasepassword)
     python manage.py syncdb (This is where you set your admin password in the koalixcrm)
     python manage.py schemamigration crm --initial
