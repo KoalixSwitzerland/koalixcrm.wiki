@@ -39,13 +39,12 @@ First of all: I decided to not integrate external projects in my repository. Thi
     mkdir /var/www/koalixcrm
     cd /var/www/
     git clone git://github.com/scaphilo/koalixcrm.git
-    sudo chown -R yourOSUser: /var/www/koalixcrm
     cd /var/www/koalixcrm
     cp -r ~/Downloads/django-grappelli/grappelli .
     cp -r ~/Downloads/django-filebrowser/filebrowser .
-    python manage.py collectstatic
     cp settings.default.py settings.py
     nano settings.py (you have to adjust your databaseuser and databasepassword)
+    python manage.py collectstatic
     python manage.py syncdb (This is where you set your admin password in the koalixcrm)
     python manage.py schemamigration crm --initial
     python manage.py schemamigration accounting --initial
