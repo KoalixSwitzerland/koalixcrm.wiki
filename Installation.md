@@ -11,6 +11,8 @@ https://github.com/sehmaschine/django-grappelli
 ### django-filebrowser
 https://github.com/sehmaschine/django-filebrowser
 ### django-south
+- As koalixcrm is still under heavy development and there are few people currently using koalixcrm in production, it makes no sense for me to support migrations. Its on you to do this. I recommend using south for this.
+
 http://south.aeracode.org/
 ### apache fop
 Formatting Objects Processor (FOP) is a Java application that converts XSL Formatting Objects (XSL-FO) files to PDF or other printable formats. FOP was originally developed by James Tauber who donated it to the Apache Software Foundation in 1999. It is part of the Apache XML Graphics project.
@@ -45,10 +47,6 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cp settings.default.py settings.py
     nano settings.py (you have to adjust your databaseuser and databasepassword)
     python manage.py collectstatic
-    python manage.py syncdb (This is where you set your admin password in the koalixcrm)
-    python manage.py schemamigration crm --initial
-    python manage.py schemamigration accounting --initial
-    python manage.py schemamigration djangoUserExtention --initial
     cd /var/
     sudo chown -R www-data: www
 
