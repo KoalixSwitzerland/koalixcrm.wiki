@@ -23,8 +23,10 @@ http://git-scm.com/
 ## step by step installation
 First of all: I decided to not integrate external projects in my repository. This makes it to large and i think everyone should descide on its own wether to use grappelli, south, filebrowser, admin-tools or not. This installation description describes how to install all of them.
 ## ubuntu 10.10
+    sudo bash
     aptitude install apache2 git fop python-django-south python-django
     aptitude install libapache2-mod-python subversion postgresql python-psycopg2 mercurial
+    aptitude install python-lxml
     /etc/postgresql/8.4/main/pg_hba.conf
     uncomment the following line ## normaly this schould already be uncommented
     local all all ident
@@ -33,14 +35,14 @@ First of all: I decided to not integrate external projects in my repository. Thi
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
     CREATE USER koalixcrm WITH PASSWORD 'passwordforkoalixcrmdatabase';
     CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
-    exit
+    mkdir ~/Downloads
     cd ~/Downloads
     hg clone http://bitbucket.org/andrewgodwin/south/
     git clone https://github.com/sehmaschine/django-grappelli.git
     git clone https://github.com/sehmaschine/django-filebrowser.git
-    mkdir /var/www/koalixcrm
-    cd /var/www/
     git clone git://github.com/scaphilo/koalixcrm.git
+    cd /var/www/
+    cp ~/Downloads/koalixcrm /var/www/
     cd /var/www/koalixcrm
     cp -r ~/Downloads/django-grappelli/grappelli .
     cp -r ~/Downloads/django-filebrowser/filebrowser .
