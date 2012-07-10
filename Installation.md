@@ -53,8 +53,8 @@ First of all: I decided to not integrate external projects in my repository. Thi
     sudo chown -R www-data: www
 
 make a new file (as root) in /etc/apache2/site-available/koalixcrm with the following content:
-
-    <VirtualHost *:80> 
+    <VirtualHost *:80>
+       ServerName koalixcrm.localdomain
        ServerAdmin youradminemail@yourhoster.com
        CustomLog /var/log/apache2/koalixcrm_access.log combined
        PythonPath "['/var/www/koalixcrm'] + sys.path"
@@ -63,10 +63,12 @@ make a new file (as root) in /etc/apache2/site-available/koalixcrm with the foll
        SetEnv DJANGO_SETTINGS_MODULE settings
        PythonDebug On
     </VirtualHost>
-    cd /etc/apache2/site-enabled/
-    sudo rm default (you will need the default if you want to run phppgadmin but to test the software you don't need it)
-    sudo ln -s ../site-available/koalixcrm .
-    sudo /etc/init.d/apache restart (to load your new configuration)
+
+edit the /etc/hosts (as root) in the following way, add in the first line the *koalixcrm.localdomain"
+    127.0.0.1       localhost koalixcrm.localdomain 
+
+    a2ensite kalixcrm
+    service apache reload
 
 What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
 To be able to do pdf exports you have to do something more. I advice you to do this with my default templatefiles by executing the installation script.
