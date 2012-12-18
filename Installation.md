@@ -27,9 +27,11 @@ First of all: I decided to not integrate external projects in my repository. Thi
     aptitude install apache2 git fop python-django-south python-django
     aptitude install libapache2-mod-python subversion postgresql python-psycopg2 mercurial
     aptitude install python-lxml
-    /etc/postgresql/8.4/main/pg_hba.conf
-    uncomment the following line ## normaly this schould already be uncommented
-    local all all ident
+    
+in the file: /etc/postgresql/8.4/main/pg_hba.conf
+uncomment the following line ## normaly this schould already be uncommented
+local all all ident
+
     sudo su postgres
     psql
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
