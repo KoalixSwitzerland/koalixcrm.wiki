@@ -3,7 +3,7 @@
 There will be a list of local Support in your Country as soon as I get some information about that. Currently there is only one: Me of cause ;-)
 Visit my website: http://www.koalix.com to get more information about my services.
 ## Requirements
-### django
+### django 1.3
 django is an open source web application framework, written in Python, which follows the model-view-controller architectural pattern. It was originally developed to manage several news-oriented sites for The World Company of Lawrence, Kansas, and was released publicly under a BSD license in July 2005; the framework was named after gypsy jazz guitarist Django Reinhardt. In June 2008 it was announced that a newly formed Django Software Foundation will take care of Django in the future.
 http://www.djangoproject.com/
 ### django-grappelli
