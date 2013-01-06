@@ -50,6 +50,8 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cp -r ~/Downloads/django-filebrowser/filebrowser .
     cp settings.default.py settings.py
     nano settings.py (you have to adjust your databaseuser and databasepassword)
+    cp urls.default.py urls.py
+    nano urls.py (you will have to adjust the document_root of /media/)
     python manage.py collectstatic
     cd /var/
     sudo chown -R www-data: www
