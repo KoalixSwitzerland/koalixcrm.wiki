@@ -6,13 +6,12 @@ Visit my website: http://www.koalix.com to get more information about my service
 ### django 1.3
 django is an open source web application framework, written in Python, which follows the model-view-controller architectural pattern. It was originally developed to manage several news-oriented sites for The World Company of Lawrence, Kansas, and was released publicly under a BSD license in July 2005; the framework was named after gypsy jazz guitarist Django Reinhardt. In June 2008 it was announced that a newly formed Django Software Foundation will take care of Django in the future.
 http://www.djangoproject.com/
-### django-grappelli
+### django-grappelli 2.3.9
 https://github.com/sehmaschine/django-grappelli
-### django-filebrowser
+### django-filebrowser 3.4.3
 https://github.com/sehmaschine/django-filebrowser
-### django-south
-- As koalixcrm is still under heavy development and there are few people currently using koalixcrm in production, it makes no sense for me to support migrations. Its on you to do this. I recommend using south for this.
-
+### django-south 0.7.6
+django-south is used for model and data migration purpose. This is essential when you are already working on koalixcrm and want to keep updated with future changes.
 http://south.aeracode.org/
 ### apache fop
 Formatting Objects Processor (FOP) is a Java application that converts XSL Formatting Objects (XSL-FO) files to PDF or other printable formats. FOP was originally developed by James Tauber who donated it to the Apache Software Foundation in 1999. It is part of the Apache XML Graphics project.
@@ -24,14 +23,16 @@ http://git-scm.com/
 First of all: I decided to not integrate external projects in my repository. This makes it to large and i think everyone should descide on its own wether to use grappelli, south, filebrowser, admin-tools or not. This installation description describes how to install all of them.
 ## ubuntu 10.10
     sudo bash
-    aptitude install apache2 git fop python-django-south python-django
+    aptitude install apache2 git fop python-pip
+    mkdir /opt/django/
+    cd /opt/django
+    git clone git://github.com/django/django.git
+    cd django
+    git checkout 1.3
+    pip install .
+    pip install django-south
     aptitude install libapache2-mod-python subversion postgresql python-psycopg2 mercurial
     aptitude install python-lxml
-    
- in the file: /etc/postgresql/8.4/main/pg_hba.conf  
- uncomment the following line ## normaly this schould already be uncommented  
- local all all ident
-
     sudo su postgres
     psql
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
@@ -39,9 +40,14 @@ First of all: I decided to not integrate external projects in my repository. Thi
     CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
     mkdir ~/Downloads
     cd ~/Downloads
-    hg clone http://bitbucket.org/andrewgodwin/south/
     git clone https://github.com/sehmaschine/django-grappelli.git
+    cd django-grappelli
+    git checkout 2.3.9
+    cd ..
     git clone https://github.com/sehmaschine/django-filebrowser.git
+    cd django-filebrowser
+    git checkout 3.4.3
+    cd ..
     git clone git://github.com/scaphilo/koalixcrm.git
     cd /var/www/
     cp ~/Downloads/koalixcrm /var/www/
