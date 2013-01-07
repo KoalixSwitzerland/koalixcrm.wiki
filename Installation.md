@@ -78,7 +78,7 @@ make a new file (as root) in /etc/apache2/site-available/koalixcrm with the foll
 edit the /etc/hosts (as root) in the following way, add in the first line the *koalixcrm.localdomain"
     127.0.0.1       localhost koalixcrm.localdomain 
 
-    a2ensite kalixcrm
+    a2ensite koalixcrm
     service apache reload
 
 What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
