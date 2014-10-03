@@ -30,7 +30,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd django
     git checkout 1.3
     pip install .
-    pip install django-south
+    pip install South
     aptitude install libapache2-mod-python subversion postgresql python-psycopg2 mercurial
     aptitude install python-lxml
     sudo su postgres
@@ -38,6 +38,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
     CREATE USER koalixcrm WITH PASSWORD 'passwordforkoalixcrmdatabase';
     CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
+    exit
     mkdir ~/Downloads
     cd ~/Downloads
     git clone https://github.com/sehmaschine/django-grappelli.git
@@ -50,7 +51,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd ..
     git clone git://github.com/scaphilo/koalixcrm.git
     cd /var/www/
-    cp ~/Downloads/koalixcrm /var/www/
+    cp -r ~/Downloads/koalixcrm /var/www/
     cd /var/www/koalixcrm
     cp -r ~/Downloads/django-grappelli/grappelli .
     cp -r ~/Downloads/django-filebrowser/filebrowser .
