@@ -63,7 +63,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd /var/
     sudo chown -R www-data: www
 
-make a new file (as root) in /etc/apache2/site-available/koalixcrm with the following content:
+make a new file (as root) in /etc/apache2/sites-available/koalixcrm with the following content:
 
     <VirtualHost *:80>
        ServerName koalixcrm.localdomain
