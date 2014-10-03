@@ -88,7 +88,7 @@ To be able to do pdf exports you have to do something more. I advice you to do t
     cd /var/www/koalixcrm
     python manage.py syncdb --all
     python manage.py migrate --fake
-    /manage.py koalixcrm_istall_defaulttemplates
+    /manage.py koalixcrm_install_defaulttemplates
     sudo mkdir media/pdf
     sudo chown www-data: media/pdf
 
