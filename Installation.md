@@ -63,7 +63,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd /var/
     sudo chown -R www-data: www
 
-make a new file (as root) in /etc/apache2/sites-available/koalixcrm with the following content:
+make a new file (as root) in /etc/apache2/sites-available/koalixcrm.conf with the following content:
 
     <VirtualHost *:80>
        ServerName koalixcrm.localdomain
@@ -80,7 +80,7 @@ edit the /etc/hosts (as root) in the following way, add in the first line the *k
     127.0.0.1       localhost koalixcrm.localdomain 
 
     a2ensite koalixcrm
-    service apache reload
+    service apache2 reload
 
 What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
 To be able to do pdf exports you have to do something more. I advice you to do this with my default templatefiles by executing the installation script.
