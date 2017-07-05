@@ -3,16 +3,11 @@
 There will be a list of local Support in your Country as soon as I get some information about that. Currently there is only one: Me of cause ;-)
 Visit my website: http://www.koalix.com to get more information about my services.
 ## Requirements
-### django 1.3
+### django 1.11
 django is an open source web application framework, written in Python, which follows the model-view-controller architectural pattern. It was originally developed to manage several news-oriented sites for The World Company of Lawrence, Kansas, and was released publicly under a BSD license in July 2005; the framework was named after gypsy jazz guitarist Django Reinhardt. In June 2008 it was announced that a newly formed Django Software Foundation will take care of Django in the future.
 http://www.djangoproject.com/
-### django-grappelli 2.3.9
-https://github.com/sehmaschine/django-grappelli
-### django-filebrowser 3.4.3
-https://github.com/sehmaschine/django-filebrowser
-### django-south 0.7.6
-django-south is used for model and data migration purpose. This is essential when you are already working on koalixcrm and want to keep updated with future changes.
-http://south.aeracode.org/
+### django-filebrowser-no-grappelli
+Filebrowser, needed to serve the template files
 ### apache fop
 Formatting Objects Processor (FOP) is a Java application that converts XSL Formatting Objects (XSL-FO) files to PDF or other printable formats. FOP was originally developed by James Tauber who donated it to the Apache Software Foundation in 1999. It is part of the Apache XML Graphics project.
 http://xmlgraphics.apache.org/fop/
@@ -28,9 +23,7 @@ First of all: I decided to not integrate external projects in my repository. Thi
     cd /opt/django
     git clone git://github.com/django/django.git
     cd django
-    git checkout 1.3
-    pip install .
-    pip install South
+    git checkout 1.11
     aptitude install libapache2-mod-python subversion postgresql python-psycopg2 mercurial
     aptitude install python-lxml
     sudo su postgres
@@ -41,20 +34,17 @@ First of all: I decided to not integrate external projects in my repository. Thi
     exit
     mkdir ~/Downloads
     cd ~/Downloads
-    git clone https://github.com/sehmaschine/django-grappelli.git
-    cd django-grappelli
-    git checkout 2.3.9
+
     cd ..
     git clone https://github.com/sehmaschine/django-filebrowser.git
-    cd django-filebrowser
+    cd django-filebrowser-no-grappelli
     git checkout 3.4.3
     cd ..
     git clone git://github.com/scaphilo/koalixcrm.git
     cd /var/www/
     cp -r ~/Downloads/koalixcrm /var/www/
     cd /var/www/koalixcrm
-    cp -r ~/Downloads/django-grappelli/grappelli .
-    cp -r ~/Downloads/django-filebrowser/filebrowser .
+    cp -r ~/Downloads/django-filebrowser-no-grappelli/filebrowser .
     cp settings.default.py settings.py
     nano settings.py (you have to adjust your databaseuser and databasepassword)
     cp urls.default.py urls.py
