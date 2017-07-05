@@ -1,6 +1,6 @@
 # koalixcrm Update from V0.13 to V1.11
 ## Support 
-Like for the koalixcrm installation a certain level of server administration capabilities is required.
+Like for the koalixcrm installation a certain level of server administration capabilities is also required for the udpate of the koalixcrm.
 For support please visit my website: http://www.koalix.com to get more information about my services.
 
 ## Limitations
