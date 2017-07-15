@@ -15,17 +15,15 @@ http://xmlgraphics.apache.org/fop/
 Git is a free & open source, distributed version control system designed to handle everything from small to very large projects with speed and efficiency. Every Git clone is a full-fledged repository with complete history and full revision tracking capabilities, not dependent on network access or a central server. Branching and merging are fast and easy to do.
 http://git-scm.com/
 ## step by step installation
-First of all: I decided to not integrate external projects in my repository. This makes it to large and i think everyone should descide on its own wether to use grappelli, south, filebrowser, admin-tools or not. This installation description describes how to install all of them.
-## ubuntu 10.10
+First of all: I decided to not integrate or use external projects wherever possible. 
+## ubuntu 17.04
     sudo bash
-    aptitude install apache2 git fop python-pip
+    apt-get install apache2 git fop python-pip libapache2-mod-wsgi postgresql python-psycopg2 python-lxml
     mkdir /opt/django/
     cd /opt/django
     git clone git://github.com/django/django.git
     cd django
     git checkout 1.11
-    aptitude install libapache2-mod-python subversion postgresql python-psycopg2 mercurial
-    aptitude install python-lxml
     sudo su postgres
     psql
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
@@ -34,8 +32,6 @@ First of all: I decided to not integrate external projects in my repository. Thi
     exit
     mkdir ~/Downloads
     cd ~/Downloads
-
-    cd ..
     git clone https://github.com/sehmaschine/django-filebrowser.git
     cd django-filebrowser-no-grappelli
     git checkout 3.4.3
