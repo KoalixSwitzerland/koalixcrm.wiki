@@ -18,36 +18,15 @@ http://git-scm.com/
 First of all: I decided to not integrate or use external projects wherever possible. 
 ## ubuntu 17.04
     sudo bash
-    apt-get install apache2 git fop python-pip libapache2-mod-wsgi postgresql python-psycopg2 python-lxml
-    mkdir /opt/django/
-    cd /opt/django
-    git clone git://github.com/django/django.git
-    cd django
-    git checkout 1.11
+    apt-get install apache2 git fop libapache2-mod-wsgi postgresql
     sudo su postgres
     psql
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
     CREATE USER koalixcrm WITH PASSWORD 'passwordforkoalixcrmdatabase';
     CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
     exit
-    mkdir ~/Downloads
-    cd ~/Downloads
-    git clone https://github.com/sehmaschine/django-filebrowser.git
-    cd django-filebrowser-no-grappelli
-    git checkout 3.4.3
-    cd ..
-    git clone git://github.com/scaphilo/koalixcrm.git
-    cd /var/www/
-    cp -r ~/Downloads/koalixcrm /var/www/
-    cd /var/www/koalixcrm
-    cp -r ~/Downloads/django-filebrowser-no-grappelli/filebrowser .
-    cp settings.default.py settings.py
-    nano settings.py (you have to adjust your databaseuser and databasepassword)
-    cp urls.default.py urls.py
-    nano urls.py (you will have to adjust the document_root of /media/)
-    python manage.py collectstatic
-    cd /var/
-    sudo chown -R www-data: www
+
+TODO: Will need to be changed as the new version shall be a library and no more a plain project copy.
 
 make a new file (as root) in /etc/apache2/sites-available/koalixcrm.conf with the following content:
 
@@ -55,11 +34,14 @@ make a new file (as root) in /etc/apache2/sites-available/koalixcrm.conf with th
        ServerName koalixcrm.localdomain
        ServerAdmin youradminemail@yourhoster.com
        CustomLog /var/log/apache2/koalixcrm_access.log combined
-       PythonPath "['/var/www/koalixcrm'] + sys.path"
-       SetHandler python-program
-       PythonHandler django.core.handlers.modpython
-       SetEnv DJANGO_SETTINGS_MODULE settings
-       PythonDebug On
+       WSGIDaemonProcess koalixcrmprocess python-path=/var/www/koalixcrm python-home=/var/www/koalixcrm/env
+       WSGIProcessGroup koalixcrmprocess
+       WSGIScriptAlias /var/www/koalixcrm/koalixcrm/wsgi.py
+
+       Alias /static /var/www/koalixcrm/static
+       <Directory /var/Www/koalixcrm/static>
+           Require all granted
+       </Directory>
     </VirtualHost>
 
 edit the /etc/hosts (as root) in the following way, add in the first line the *koalixcrm.localdomain"
