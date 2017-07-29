@@ -5,17 +5,15 @@ Visit my website: http://www.koalix.com to get more information about my service
 ## Requirements
 ### django 1.11
 django is an open source web application framework, written in Python, which follows the model-view-controller architectural pattern. It was originally developed to manage several news-oriented sites for The World Company of Lawrence, Kansas, and was released publicly under a BSD license in July 2005; the framework was named after gypsy jazz guitarist Django Reinhardt. In June 2008 it was announced that a newly formed Django Software Foundation will take care of Django in the future.
+
 http://www.djangoproject.com/
 ### django-filebrowser-no-grappelli
 Filebrowser, needed to serve the template files
+
 ### apache fop
 Formatting Objects Processor (FOP) is a Java application that converts XSL Formatting Objects (XSL-FO) files to PDF or other printable formats. FOP was originally developed by James Tauber who donated it to the Apache Software Foundation in 1999. It is part of the Apache XML Graphics project.
 http://xmlgraphics.apache.org/fop/
-### git
-Git is a free & open source, distributed version control system designed to handle everything from small to very large projects with speed and efficiency. Every Git clone is a full-fledged repository with complete history and full revision tracking capabilities, not dependent on network access or a central server. Branching and merging are fast and easy to do.
-http://git-scm.com/
-## step by step installation
-First of all: I decided to not integrate or use external projects wherever possible. 
+
 ## ubuntu 17.04
     sudo bash
     apt-get install apache2 git fop libapache2-mod-wsgi postgresql
