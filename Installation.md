@@ -50,13 +50,15 @@ edit the /etc/hosts (as root) in the following way, add in the first line the *k
     a2ensite koalixcrm
     service apache2 reload
 
-What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
-To be able to do pdf exports you have to do something more. I advice you to do this with my default templatefiles by executing the installation script.
-
     cd /var/www/koalixcrm
     python manage.py syncdb --all
     python manage.py migrate --fake
     /manage.py koalixcrm_install_defaulttemplates
     sudo mkdir media/pdf
     sudo chown www-data: media/pdf
+
+What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
+To be able to do pdf exports you have to do something more. I advice you to do this with my default templatefiles by executing the installation script.
+
+
 
