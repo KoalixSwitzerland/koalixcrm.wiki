@@ -57,7 +57,7 @@ make a new file (as root) in /etc/apache2/sites-available/koalixcrm.conf with th
        ServerName koalixcrm.localdomain
        ServerAdmin youradminemail@yourhoster.com
        CustomLog /var/log/apache2/koalixcrm_access.log combined
-       WSGIDaemonProcess koalixcrmprocess python-path=/var/www/koalixcrm python-home=/var/www/koalixcrm/env
+       WSGIDaemonProcess koalixcrmprocess python-path=/var/www/koalixcrm/demokoalixcrm python-home=/var/www/koalixcrm/koalixcrm_env
        WSGIProcessGroup koalixcrmprocess
        WSGIScriptAlias /var/www/koalixcrm/koalixcrm/wsgi.py
 
