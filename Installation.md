@@ -16,15 +16,40 @@ http://xmlgraphics.apache.org/fop/
 
 ## ubuntu 17.04
     sudo bash
-    apt-get install apache2 git fop libapache2-mod-wsgi postgresql
+    apt-get install apache2 fop libapache2-mod-wsgi postgresql virtualenv python3.5
     sudo su postgres
     psql
     ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
     CREATE USER koalixcrm WITH PASSWORD 'passwordforkoalixcrmdatabase';
     CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
     exit
+    
+    mkdir /var/www/koalixcrm
+    virtualenv --no-site-package --python=/usr/bin/python3.5 /var/www/koalixcrm/koalixcrm_env
+    source /var/www/koalixcrm/koalixcrm_env/bin/activate
+    pip install koalix-crm
+    cd /var/www/koalixcrm
+    django-admin startproject demokoalixcrm
+    nano /var/www/koalixcrm/demokoalixcrm/settings.py
 
-TODO: Will need to be changed as the new version shall be a library and no more a plain project copy.
+    Add following lines to the INSTALLED_APPS:
+    'koalixcrm.crm',
+    'koalixcrm.accounting',
+    'koalixcrm.djangoUserExtension',
+    'koalixcrm.subscriptions',
+    'filebrowser'
+
+    After INSTALLED_APPS, add following lines:
+    KOALIXCRM_PLUGINS = (
+        'koalixcrm.subscriptions',
+    )
+   
+    At the very end of the seetings.py file add the following lines:
+    TODO: will need more details.    
+
+    At the DATABASE = {
+    TODO: will need more details.   
+    }
 
 make a new file (as root) in /etc/apache2/sites-available/koalixcrm.conf with the following content:
 
@@ -55,8 +80,8 @@ edit the /etc/hosts (as root) in the following way, add in the first line the *k
     sudo mkdir media/pdf
     sudo chown www-data: media/pdf
 
-What you wanna do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
-To be able to do pdf exports you have to do something more. I advice you to do this with my default templatefiles by executing the installation script.
+What you want to do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
+
 
 
 
