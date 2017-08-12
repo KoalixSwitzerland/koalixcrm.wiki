@@ -33,10 +33,10 @@ http://xmlgraphics.apache.org/fop/
     django-admin startproject test_koalixcrm
 
 ### Import koalixcrm to your project    
-    Open the file  called settings.py
+Open the file  called settings.py
     nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
 
-    Search in the file the variable defintion "INSTALLED_APPS"
+Search in the file the variable defintion "INSTALLED_APPS"
     Add following lines to the at the end of INSTALLED_APPS:
     'koalixcrm.crm',
     'koalixcrm.accounting',
@@ -49,42 +49,42 @@ http://xmlgraphics.apache.org/fop/
         'koalixcrm.subscriptions',
     )
    
-    At the very end of the seetings.py file add the following lines:
-STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
+At the very end of the seetings.py file add the following lines:
+    STATIC_URL = '/static/'
+    STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 
-MEDIA_URL = "/media/"
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
+    MEDIA_URL = "/media/"
+    MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 
-PROJECT_ROOT = BASE_DIR
+    PROJECT_ROOT = BASE_DIR
 
-# Settings specific for koalixcrm
-PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')  
+    # Settings specific for koalixcrm
+    PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')  
 
-# Settings specific for filebrowser
-FILEBROWSER_DIRECTORY = 'uploads/'
+    # Settings specific for filebrowser
+    FILEBROWSER_DIRECTORY = 'uploads/'
 
 open the urls.py file 
 nano urls.py
  
-from django.conf.urls.static import *
-from django.contrib.staticfiles.urls import static
-from django.contrib import admin
-from filebrowser.sites import FileBrowserSite
-from django.core.files.storage import DefaultStorage
-
-site = FileBrowserSite(name="filebrowser", storage=DefaultStorage())
-customsite = FileBrowserSite(name='custom_filebrowser', storage=DefaultStorage())
-customsite.directory = "uploads/"
-
-
-admin.autodiscover()
-
-urlpatterns = [
-    url(r'^admin/filebrowser/', customsite.urls),
-    url(r'^admin/', admin.site.urls),
-]
-urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    from django.conf.urls.static import *
+    from django.contrib.staticfiles.urls import static
+    from django.contrib import admin
+    from filebrowser.sites import FileBrowserSite
+    from django.core.files.storage import DefaultStorage
+    
+    site = FileBrowserSite(name="filebrowser", storage=DefaultStorage())
+    customsite = FileBrowserSite(name='custom_filebrowser', storage=DefaultStorage())
+    customsite.directory = "uploads/"
+    
+    
+    admin.autodiscover()
+    
+    urlpatterns = [
+        url(r'^admin/filebrowser/', customsite.urls),
+        url(r'^admin/', admin.site.urls),
+    ]
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
     cd /var/www/koalixcrm
     python manage.py syncdb --all
