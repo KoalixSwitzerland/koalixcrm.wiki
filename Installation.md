@@ -1,36 +1,27 @@
 # koalixcrm Installation
-## Support 
-There will be a list of local Support in your Country as soon as I get some information about that. Currently there is only one: Me of cause ;-)
-Visit my website: http://www.koalix.com to get more information about my services.
-## Requirements
-### django 1.11
-django is an open source web application framework, written in Python, which follows the model-view-controller architectural pattern. It was originally developed to manage several news-oriented sites for The World Company of Lawrence, Kansas, and was released publicly under a BSD license in July 2005; the framework was named after gypsy jazz guitarist Django Reinhardt. In June 2008 it was announced that a newly formed Django Software Foundation will take care of Django in the future.
 
-http://www.djangoproject.com/
-### django-filebrowser-no-grappelli
-Filebrowser, needed to serve the template files
-
-### apache fop
-Formatting Objects Processor (FOP) is a Java application that converts XSL Formatting Objects (XSL-FO) files to PDF or other printable formats. FOP was originally developed by James Tauber who donated it to the Apache Software Foundation in 1999. It is part of the Apache XML Graphics project.
-http://xmlgraphics.apache.org/fop/
-
-## ubuntu 17.04
+## on ubuntu 17.04
+### Install required programs on your ubuntu
     sudo bash
     apt-get install fop virtualenv python3.5
     exit
     
+### Create a virtual python environment for the koalixcrm project
+    mkdir ~/test_koalixcrm_env
+    virtualenv --no-site-package --python=/usr/bin/python3.5 ~/test_koalixcrm_env
+    source /test_koalixcrm_env/bin/activate
+
 ### Create a generic django project
-    mkdir /var/www/koalixcrm
-    virtualenv --no-site-package --python=/usr/bin/python3.5 /var/www/koalixcrm/koalixcrm_env
-    source /var/www/koalixcrm/koalixcrm_env/bin/activate
     pip install koalix-crm
-    cd ~/test_koalixcrm
+
+###
+    cd ~
     django-admin startproject test_koalixcrm
 
 ### Import koalixcrm to your project    
 Open the file  called settings.py
 
-    nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
+    nano ~/test_koalixcrm/test_koalixcrm/settings.py
 
 Search in the file the variable defintion "INSTALLED_APPS"
 
@@ -104,9 +95,24 @@ Completely rewrite the file with following content
 ### Afterwards start the django application
 
     cd ~/test_koalixcrm
-    python manage.py makemigration
+
+#### Make sure django has created all the required migration files by running:
+
+    python manage.py makemigrations
+
+#### fill up sqlite database
+
     python manage.py migrate
+
+#### Create admin user
+
+    python manage.py createsuperuser
+
+#### Start the embedded django webserver
+
     python manage.py runserver 127.0.0.1:8000
+
+#### Log in to the admin website
 
 What you want to do next is of cause the test the software. Visit your http://127.0.0.1:8000/admin, log in and start testing.
 
