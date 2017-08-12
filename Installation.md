@@ -11,10 +11,10 @@
     virtualenv --no-site-package --python=/usr/bin/python3.5 ~/test_koalixcrm_env
     source /test_koalixcrm_env/bin/activate
 
-### Create a generic django project
+### Install koalix-crm into your virtual environment ~/test_koalixcrm_env/lib/python3.5/site-packages
     pip install koalix-crm
 
-###
+### Create a generic django project
     cd ~
     django-admin startproject test_koalixcrm
 
