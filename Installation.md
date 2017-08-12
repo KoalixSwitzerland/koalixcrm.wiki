@@ -24,15 +24,20 @@ http://xmlgraphics.apache.org/fop/
     CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
     exit
     
+### Create a generic django project
     mkdir /var/www/koalixcrm
     virtualenv --no-site-package --python=/usr/bin/python3.5 /var/www/koalixcrm/koalixcrm_env
     source /var/www/koalixcrm/koalixcrm_env/bin/activate
     pip install koalix-crm
     cd /var/www/koalixcrm
-    django-admin startproject demokoalixcrm
-    nano /var/www/koalixcrm/demokoalixcrm/settings.py
+    django-admin startproject test_koalixcrm
 
-    Add following lines to the INSTALLED_APPS:
+### Import koalixcrm to your project    
+    Open the file  called settings.py
+    nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
+
+    Search in the file the variable defintion "INSTALLED_APPS"
+    Add following lines to the at the end of INSTALLED_APPS:
     'koalixcrm.crm',
     'koalixcrm.accounting',
     'koalixcrm.djangoUserExtension',
@@ -45,33 +50,41 @@ http://xmlgraphics.apache.org/fop/
     )
    
     At the very end of the seetings.py file add the following lines:
-    TODO: will need more details.    
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 
-    At the DATABASE = {
-    TODO: will need more details.   
-    }
+MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 
-make a new file (as root) in /etc/apache2/sites-available/koalixcrm.conf with the following content:
+PROJECT_ROOT = BASE_DIR
 
-    <VirtualHost *:80>
-       ServerName koalixcrm.localdomain
-       ServerAdmin youradminemail@yourhoster.com
-       CustomLog /var/log/apache2/koalixcrm_access.log combined
-       WSGIDaemonProcess koalixcrmprocess python-path=/var/www/koalixcrm/demokoalixcrm python-home=/var/www/koalixcrm/koalixcrm_env
-       WSGIProcessGroup koalixcrmprocess
-       WSGIScriptAlias /var/www/koalixcrm/koalixcrm/wsgi.py
+# Settings specific for koalixcrm
+PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')  
 
-       Alias /static /var/www/koalixcrm/static
-       <Directory /var/Www/koalixcrm/static>
-           Require all granted
-       </Directory>
-    </VirtualHost>
+# Settings specific for filebrowser
+FILEBROWSER_DIRECTORY = 'uploads/'
 
-edit the /etc/hosts (as root) in the following way, add in the first line the *koalixcrm.localdomain"
-    127.0.0.1       localhost koalixcrm.localdomain 
+open the urls.py file 
+nano urls.py
+ 
+from django.conf.urls.static import *
+from django.contrib.staticfiles.urls import static
+from django.contrib import admin
+from filebrowser.sites import FileBrowserSite
+from django.core.files.storage import DefaultStorage
 
-    a2ensite koalixcrm
-    service apache2 reload
+site = FileBrowserSite(name="filebrowser", storage=DefaultStorage())
+customsite = FileBrowserSite(name='custom_filebrowser', storage=DefaultStorage())
+customsite.directory = "uploads/"
+
+
+admin.autodiscover()
+
+urlpatterns = [
+    url(r'^admin/filebrowser/', customsite.urls),
+    url(r'^admin/', admin.site.urls),
+]
+urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
     cd /var/www/koalixcrm
     python manage.py syncdb --all
