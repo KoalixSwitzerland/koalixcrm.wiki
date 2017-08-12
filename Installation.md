@@ -16,12 +16,7 @@ http://xmlgraphics.apache.org/fop/
 
 ## ubuntu 17.04
     sudo bash
-    apt-get install apache2 fop libapache2-mod-wsgi postgresql virtualenv python3.5
-    sudo su postgres
-    psql
-    ALTER USER postgres WITH PASSWORD 'youradminpasswordforpostgresql'; 
-    CREATE USER koalixcrm WITH PASSWORD 'passwordforkoalixcrmdatabase';
-    CREATE DATABASE koalixcrm ENCODING 'UTF8'; \q
+    apt-get install fop virtualenv python3.5
     exit
     
 ### Create a generic django project
@@ -29,14 +24,16 @@ http://xmlgraphics.apache.org/fop/
     virtualenv --no-site-package --python=/usr/bin/python3.5 /var/www/koalixcrm/koalixcrm_env
     source /var/www/koalixcrm/koalixcrm_env/bin/activate
     pip install koalix-crm
-    cd /var/www/koalixcrm
+    cd ~/test_koalixcrm
     django-admin startproject test_koalixcrm
 
 ### Import koalixcrm to your project    
 Open the file  called settings.py
+
     nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
 
 Search in the file the variable defintion "INSTALLED_APPS"
+
     Add following lines to the at the end of INSTALLED_APPS:
     'koalixcrm.crm',
     'koalixcrm.accounting',
@@ -45,11 +42,25 @@ Search in the file the variable defintion "INSTALLED_APPS"
     'filebrowser'
 
     After INSTALLED_APPS, add following lines:
+
+### Import koalixcrm plugin example "subscriptions" to your project  
+Open the file  called settings.py
+
+    nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
+
+Create a new variable defintion "KOALIXCRM_PLUGIN"
+
     KOALIXCRM_PLUGINS = (
         'koalixcrm.subscriptions',
     )
-   
+
+### Define the required additional variables koalixcrm   
+Open the file  called settings.py
+
+    nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
+
 At the very end of the seetings.py file add the following lines:
+
     STATIC_URL = '/static/'
     STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 
@@ -64,8 +75,12 @@ At the very end of the seetings.py file add the following lines:
     # Settings specific for filebrowser
     FILEBROWSER_DIRECTORY = 'uploads/'
 
-open the urls.py file 
-nano urls.py
+### Enable the customized additional view for filebrowser   
+Open the file  called urls.py
+
+    nano urls.py
+
+Completely rewrite the file with following content
  
     from django.conf.urls.static import *
     from django.contrib.staticfiles.urls import static
@@ -86,14 +101,14 @@ nano urls.py
     ]
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-    cd /var/www/koalixcrm
-    python manage.py syncdb --all
-    python manage.py migrate --fake
-    /manage.py koalixcrm_install_defaulttemplates
-    sudo mkdir media/pdf
-    sudo chown www-data: media/pdf
+### Afterwards start the django application
 
-What you want to do next is of cause the test the software. Visit your http://localhost/admin, log in and start testing.
+    cd ~/test_koalixcrm
+    python manage.py makemigration
+    python manage.py migrate
+    python manage.py runserver 127.0.0.1:8000
+
+What you want to do next is of cause the test the software. Visit your http://127.0.0.1:8000/admin, log in and start testing.
 
 
 
