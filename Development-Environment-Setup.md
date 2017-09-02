@@ -1,4 +1,4 @@
-# Local development
+# Local development setup
 ## Install required tools
 1. Go to https://www.jetbrains.com/idea/download/#section=windows, download latest IntelliJ IDEA and install it
 2. Go to https://www.python.org/downloads/, download latest Python version and install it (incl. pip)
