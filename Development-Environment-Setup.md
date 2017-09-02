@@ -1,3 +1,33 @@
+# Local development
+## Install required tools
+1. Go to https://www.jetbrains.com/idea/download/#section=windows, download latest IntelliJ IDEA and install it
+2. Go to https://www.python.org/downloads/, download latest Python version and install it (incl. pip)
+3. Go to https://git-scm.com/downloads, download latest GIT version and install it
+4. Add path to Python and pip to User variables --> PATH (This allows you to access both from everywhere in the command line tool)
+    1. E.g. C:\Python\Python36-32\ (for Python)
+    2. E.g. C:\Python\Python36-32\Scripts\ (for pip)
+
+## Set up koalixCRM in IntelliJ
+1. Start IntelliJ open Configure --> Settings
+    1. Version Control --> Git --> Point 'Path to Git executable' to the Git installation directory (git.exe)
+    2. Plugins --> Browse repositories... --> search for Python and install it 
+    3. Editor --> General --> Auto Import --> Python --> select 'Show import popup' and 'from <module> import <name>'
+2. Close Settings and check out koalixCRM from GitHub: 
+    1. Click on Check out from Version Control --> GitHub (do not import repository it direcectly when you asked to do it) 
+    2. Click on Import Project --> choose root directory of checked out project --> OK --> Create project from existing sources --> Next --> Next --> Next --> choose Python SDK (python.exe) from the Python installation target directory --> Next --> select Django framework --> Finish
+3. Connect to SQLite Database
+    1. Open 'Database' tool window: Go to View --> Tool Windows --> Database
+    2. Connect to SQLite DB from the opened database tool window: Click green plus icon --> Data Source --> Sqlite (Xerial) and enter path to db.sqlite3 file in te input field 'File'. This file will be generated at the following path: <<projectFolder>>/sandbox/db.sqlite3
+4. Run koalixCRM locally by execution of the folling commands in the IntelliJ terminal
+    1. pip install -r requirements.txt
+    2. python setup.py install
+    3. python manage.py collectstatic --noinput
+    4. python manage.py makemigrations
+    5. python manage.py migrate
+    6. python manage.py createsuperuser (you will be asked to set credentials for the new administator user for koalixCRM)
+    7. python manage.py runserver
+    8. Open koalixCRM (http://127.0.0.1:8000/admin) in the web browser
+
 # Travis CI
 ## Build project with Travis CI
 The continious build is realized with Travis CI ([https://travis-ci.org/](https://travis-ci.org/)). GitHub provides an app in the Marketplace to set up the connection between GitHub and Travis. Travis builds can be configured by .travis.yml file which has to be located in the root directory of your project.
