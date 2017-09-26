@@ -1,4 +1,15 @@
 # koalixcrm Installation
+## on Windows 10 Version 1703
+### Install Python 3.6.2 ###
+Download from https://www.python.org/downloads/
+Install python with the defaults
+
+### Install koalixcrm app ###
+    Run command C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\pip.exe install koalix-crm
+
+### Setup django project ###
+Run command 
+    C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\django-admin.exe startproject test_koalixcrm
 
 ## on ubuntu 17.04
 ### Install required programs on your ubuntu
@@ -18,6 +29,7 @@
     cd ~
     django-admin startproject test_koalixcrm
 
+## Common on all Operating Systems
 ### Import koalixcrm to your project    
 Open the file  called settings.py
 
@@ -26,13 +38,11 @@ Open the file  called settings.py
 Search in the file the variable defintion "INSTALLED_APPS"
 
     Add following lines to the at the end of INSTALLED_APPS:
-    'koalixcrm.crm',
-    'koalixcrm.accounting',
-    'koalixcrm.djangoUserExtension',
-    'koalixcrm.subscriptions',
+    'koalixcrm.apps.crm',
+    'koalixcrm.apps.accounting',
+    'koalixcrm.apps.djangoUserExtension',
+    'koalixcrm.apps.subscriptions',
     'filebrowser'
-
-    After INSTALLED_APPS, add following lines:
 
 ### Import koalixcrm plugin example "subscriptions" to your project  
 Open the file  called settings.py
