@@ -44,10 +44,10 @@ Open the file  called settings.py
 Search in the file the variable defintion "INSTALLED_APPS"
 
     Add following lines to the at the end of INSTALLED_APPS:
-    'koalixcrm.apps.crm',
-    'koalixcrm.apps.accounting',
-    'koalixcrm.apps.djangoUserExtension',
-    'koalixcrm.apps.subscriptions',
+    'koalixcrm.crm',
+    'koalixcrm.accounting',
+    'koalixcrm.djangoUserExtension',
+    'koalixcrm.subscriptions',
     'filebrowser'
 
 ### Import koalixcrm plugin example "subscriptions" to your project  
