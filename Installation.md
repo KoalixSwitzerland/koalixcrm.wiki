@@ -4,12 +4,18 @@
 Download from https://www.python.org/downloads/
 Install python with the defaults
 
+### Install FOP 2.2 ###
+Download fop2.2 from apache fop website and install
+
 ### Install koalixcrm app ###
-    Run command C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\pip.exe install koalix-crm
+Run command
+    C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\pip.exe install koalix-crm
 
 ### Setup django project ###
 Run command 
     C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\django-admin.exe startproject test_koalixcrm
+    mkdir test_koalixcrm\media
+    mkdir test_koalixcrm\media\uploads
 
 ## on ubuntu 17.04
 ### Install required programs on your ubuntu
