@@ -4,14 +4,15 @@
 Download from https://www.python.org/downloads/
 Install python with the defaults
 
-### Install FOP 2.2 ###
-Download fop2.2 from apache fop website and install
+### Install FOP 2.2
+    Download and install java from oracle website
+    Download fop2.2 from apache fop website and install
 
-### Install koalixcrm app ###
+### Install koalixcrm app
 Run command
     C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\pip.exe install koalix-crm
 
-### Setup django project ###
+### Setup django project 
 Run command 
     C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\django-admin.exe startproject test_koalixcrm
     mkdir test_koalixcrm\media
@@ -72,12 +73,13 @@ At the very end of the seetings.py file add the following lines:
     STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 
     MEDIA_URL = "/media/"
-    MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
+    MEDIA_ROOT = os.path.join(BASE_DIR, '')
 
     PROJECT_ROOT = BASE_DIR
 
     # Settings specific for koalixcrm
-    PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')  
+    PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')
+    FOP_  
 
     # Settings specific for filebrowser
     FILEBROWSER_DIRECTORY = 'uploads/'
