@@ -11,13 +11,26 @@ The update was tested with apache server and with postgresql database -  the des
 As a result of my limited capabilities to test the update procedure on different platforms I it strongly recommended you do a proper backup of the koalixcrm folder and the database before you update to the new version.
 
 # Update process
-## Install django 1.11
-## Uninstall mod_python
-## Install libapache_mod_wsgi
-## Update serverconfig for wsgi use
-## Download django-filebrowser-no-grappelli
-## Remove django-filebrowser
-## Remove django-grappelli
-## Update koalixcrm from git
-## Run migrate-command
-## Test
+## Backup database and settings
+    Backup database
+    Backup previous koalixcrm project folder
+
+## Uninstall previous version
+    uninstall all dependancies of the previous installation
+    django 1.3, django-grappelli, django-fileserver, ....
+
+## Install the new library
+    follow the installation instruction on the page 
+    https://github.com/scaphilo/koalixcrm/wiki/Installation
+    but stop before running the section: 
+    https://github.com/scaphilo/koalixcrm/wiki/Installation#afterwards-start-the-django-application
+
+## Update the settings
+    open settings.py file of the previous koalixcrm version
+    copy the database settings in this file to the new settings file and run 
+    
+## Run the migration
+    cd ~/test_koalixcrm
+    python manage.py makemigrations
+    python manage.py migrate
+    python manage.py runserver 127.0.0.1:8000
