@@ -28,8 +28,6 @@
     mkdir ~/test_koalixcrm_env
     virtualenv --no-site-package --python=/usr/bin/python3.5 ~/test_koalixcrm_env
     source /test_koalixcrm_env/bin/activate
-
-### Install koalix-crm into your virtual environment ~/test_koalixcrm_env/lib/python3.5/site-packages
     pip install koalix-crm
 
 ### Create a generic django project
@@ -39,8 +37,8 @@
 ## Common on all Operating Systems
 ### Import koalixcrm to your project    
 Open the file  called settings.py
-Search in the file the variable definition "INSTALLED_APPS"
 
+    Search in the file the variable definition "INSTALLED_APPS"
     Add following lines to the at the end of INSTALLED_APPS:
     'koalixcrm.crm',
     'koalixcrm.accounting',
