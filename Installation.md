@@ -9,11 +9,11 @@
     Download fop2.2 from apache fop website and install
 
 ### Install koalixcrm app
-Run command
+    Run command
     C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\pip.exe install koalix-crm
 
 ### Setup django project 
-Run command 
+    Run command 
     C:\Users\YourUser\AppData\Local\Programs\Python\Python36-32\Scripts\django-admin.exe startproject test_koalixcrm
     mkdir test_koalixcrm\media
     mkdir test_koalixcrm\media\uploads
@@ -39,10 +39,7 @@ Run command
 ## Common on all Operating Systems
 ### Import koalixcrm to your project    
 Open the file  called settings.py
-
-    nano ~/test_koalixcrm/test_koalixcrm/settings.py
-
-Search in the file the variable defintion "INSTALLED_APPS"
+Search in the file the variable definition "INSTALLED_APPS"
 
     Add following lines to the at the end of INSTALLED_APPS:
     'koalixcrm.crm',
@@ -51,24 +48,12 @@ Search in the file the variable defintion "INSTALLED_APPS"
     'koalixcrm.subscriptions',
     'filebrowser'
 
-### Import koalixcrm plugin example "subscriptions" to your project  
-Open the file  called settings.py
-
-    nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
-
-Create a new variable defintion "KOALIXCRM_PLUGIN"
-
+    Create a new variable defintion "KOALIXCRM_PLUGIN"
     KOALIXCRM_PLUGINS = (
         'koalixcrm.subscriptions',
     )
 
-### Define the required additional variables koalixcrm   
-Open the file  called settings.py
-
-    nano /var/www/koalixcrm/test_koalixcrm/test_koalixcrm/settings.py
-
-At the very end of the seetings.py file add the following lines:
-
+    At the very end of the seetings.py file add the following lines:
     STATIC_URL = '/static/'
     STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 
@@ -86,9 +71,6 @@ At the very end of the seetings.py file add the following lines:
 
 ### Enable the customized additional view for filebrowser   
 Open the file  called urls.py
-
-    nano urls.py
-
 Completely rewrite the file with following content
  
     from django.conf.urls.static import *
@@ -113,21 +95,9 @@ Completely rewrite the file with following content
 ### Afterwards start the django application
 
     cd ~/test_koalixcrm
-
-#### Make sure django has created all the required migration files by running:
-
     python manage.py makemigrations
-
-#### fill up sqlite database
-
     python manage.py migrate
-
-#### Create admin user
-
     python manage.py createsuperuser
-
-#### Start the embedded django webserver
-
     python manage.py runserver 127.0.0.1:8000
 
 #### Log in to the admin website
