@@ -1,8 +1,8 @@
 # koalixcrm Installation
 ## on Windows 10 Version 1703
-### Install Python 3.6.2 ###
-Download from https://www.python.org/downloads/
-Install python with the defaults
+### Install Python 3.6.2 
+    Download from https://www.python.org/downloads/
+    Install python with the defaults
 
 ### Install FOP 2.2
     Download and install java from oracle website
