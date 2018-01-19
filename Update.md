@@ -1,4 +1,4 @@
-# koalixcrm Update from V0.13 to V1.11
+# koalixcrm Update from V1.11 to V1.12
 ## Support 
 Like for the koalixcrm installation a certain level of server administration capabilities is also required for the udpate of the koalixcrm.
 For support please visit my website: http://www.koalix.com to get more information about my services.
