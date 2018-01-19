@@ -4,8 +4,10 @@ Like for the koalixcrm installation a certain level of server administration cap
 For support please visit my website: http://www.koalix.com to get more information about my services.
 
 ## Limitations
-The update functionality is limited to V0.13 to V1.11, it is not possible (not tested) to update a koalixcrm of a non taged version to V1.11. The update must be done with a tagged version of V1.11 as well (do not use the master branch).
-The update was tested with apache server and with postgresql database -  the description is therefore only for this platform.
+The update functionality is limited to V1.11 to V1.12, it is not possible (not tested) to update a koalixcrm of a non taged version to V1.12. The update must be done with a tagged version of V1.12 as well (do not use the master branch).
+The update was tested with apache server and with sqlite database -  the description is therefore only for this platform.
+
+**I am very sorry to say but an update from V1.11 to V1.12 will delete the purchase orders!!**
 
 ## Before you update
 As a result of my limited capabilities to test the update procedure on different platforms I it strongly recommended you do a proper backup of the koalixcrm folder and the database before you update to the new version.
