@@ -1,7 +1,7 @@
 # Welcome to the koalixcrm wiki!
 
 ## Demos
-You can find a demo of the koalixcrm here: [demo](http://demokoalixcrm.koalix.org/).
+You can find a demo of the koalixcrm here: [demo](http://koalixcrmdemoenglish.koalix.org/admin/).
 
 You can find a german demo of the koalixcrm here: [demo](http://germandemokoalixcrm.koalix.org/admin/).
 
