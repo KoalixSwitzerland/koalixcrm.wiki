@@ -21,7 +21,7 @@
 ## on ubuntu 17.04
 ### Install required programs on your ubuntu
     sudo bash
-    apt-get install fop virtualenv python3.5
+    apt-get install fop virtualenv python3
     exit
     
 ### Create a virtual python environment for the koalixcrm project
