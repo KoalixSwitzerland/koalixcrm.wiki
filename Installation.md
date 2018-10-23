@@ -61,8 +61,7 @@ Open the file  called settings.py
     PROJECT_ROOT = BASE_DIR
 
     # Settings specific for koalixcrm
-    PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')
-    FOP_  
+    PDF_OUTPUT_ROOT = os.path.join(STATIC_ROOT, 'pdf/')  
 
     # Settings specific for filebrowser
     FILEBROWSER_DIRECTORY = 'uploads/'
